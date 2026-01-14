@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrustVault - Collect & Display Customer Testimonials</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700&family=Fraunces:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #FFFEF8;
+            --bg-secondary: #F7F5EE;
+            --text-primary: #1A1A18;
+            --text-secondary: #5C5C58;
+            --accent: #E85D04;
+            --accent-light: #FFF0E8;
+            --accent-dark: #C44D00;
+            --border: #E8E6DF;
+            --success: #38A169;
+            --card-bg: #FFFFFF;
+            --shadow: 0 4px 24px rgba(26, 26, 24, 0.08);
+            --shadow-lg: 0 12px 48px rgba(26, 26, 24, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Utility Classes */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(255, 254, 248, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Fraunces', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(232, 93, 4, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--card-bg);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--text-secondary);
+        }
+
+        .btn-large {
+            padding: 16px 32px;
+            font-size: 1.05rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 140px 0 80px;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: var(--accent-light);
+            color: var(--accent);
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Social Proof Bar */
+        .social-proof {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        .avatars {
+            display: flex;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 3px solid var(--bg-primary);
+            margin-left: -12px;
+            background: var(--bg-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .avatar:first-child {
+            margin-left: 0;
+        }
+
+        .social-proof-text {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        .social-proof-text strong {
+            color: var(--text-primary);
+        }
+
+        /* Demo Section */
+        .demo-section {
+            padding: 80px 0;
+        }
+
+        .demo-wrapper {
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .demo-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .demo-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--border);
+        }
+
+        .demo-dot.red { background: #FF6B6B; }
+        .demo-dot.yellow { background: #FFD93D; }
+        .demo-dot.green { background: #6BCB77; }
+
+        .demo-content {
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .demo-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .demo-left h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        .demo-left p {
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        /* Testimonial Form Preview */
+        .form-preview {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 32px;
+        }
+
+        .form-preview h4 {
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+        }
+
+        .form-preview .subtitle {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        .form-field {
+            margin-bottom: 16px;
+        }
+
+        .form-field label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .form-field input,
+        .form-field textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            background: var(--card-bg);
+            transition: border-color 0.2s;
+        }
+
+        .form-field input:focus,
+        .form-field textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .form-field textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .star-rating {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 16px;
+        }
+
+        .star {
+            font-size: 1.5rem;
+            color: #FFD93D;
+            cursor: pointer;
+        }
+
+        /* Wall of Love Preview */
+        .wall-preview {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .testimonial-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .testimonial-card.featured {
+            grid-column: span 2;
+            background: linear-gradient(135deg, var(--accent-light), var(--bg-primary));
+        }
+
+        .testimonial-stars {
+            color: #FFD93D;
+            margin-bottom: 8px;
+        }
+
+        .testimonial-text {
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .testimonial-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--bg-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        .testimonial-author-info {
+            font-size: 0.85rem;
+        }
+
+        .testimonial-author-info strong {
+            display: block;
+        }
+
+        .testimonial-author-info span {
+            color: var(--text-secondary);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 0;
+            background: var(--bg-secondary);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 60px;
+        }
+
+        .section-header h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        @media (max-width: 900px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 32px;
+            border: 1px solid var(--border);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--accent-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: 100px 0;
+        }
+
+        .pricing-card {
+            max-width: 500px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 48px;
+            box-shadow: var(--shadow-lg);
+            border: 2px solid var(--accent);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: 24px;
+            right: -32px;
+            background: var(--accent);
+            color: white;
+            padding: 8px 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transform: rotate(45deg);
+        }
+
+        .pricing-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .pricing-header h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        .price {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 4px;
+            margin: 16px 0;
+        }
+
+        .price-currency {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .price-amount {
+            font-family: 'Fraunces', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .price-period {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+
+        .pricing-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 32px;
+        }
+
+        .pricing-features li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+
+        .check-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        .pricing-card .btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .pricing-guarantee {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* Comparison Section */
+        .comparison {
+            padding: 100px 0;
+            background: var(--bg-secondary);
+        }
+
+        .comparison-table {
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .comparison-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .comparison-row:last-child {
+            border-bottom: none;
+        }
+
+        .comparison-row.header {
+            background: var(--bg-secondary);
+            font-weight: 600;
+        }
+
+        .comparison-cell {
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+        }
+
+        .comparison-cell.center {
+            justify-content: center;
+        }
+
+        .comparison-cell.highlight {
+            background: var(--accent-light);
+        }
+
+        .yes {
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        .no {
+            color: var(--text-secondary);
+        }
+
+        /* FAQ Section */
+        .faq {
+            padding: 100px 0;
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 700px) {
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .faq-item {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid var(--border);
+        }
+
+        .faq-item h4 {
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .faq-item p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 100px 0;
+            background: var(--text-primary);
+            color: var(--bg-primary);
+        }
+
+        .cta-content {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cta h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .cta p {
+            opacity: 0.8;
+            margin-bottom: 32px;
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-in {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-inner">
+            <a href="#" class="logo">
+                <div class="logo-icon">✦</div>
+                TrustVault
+            </a>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#faq">FAQ</a>
+                <a href="app.html" class="btn btn-primary">Open App →</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="badge">🎉 Launch Special — $199 Lifetime Deal</div>
+                <h1>Collect testimonials that <span>actually convert</span></h1>
+                <p>Beautiful forms, video testimonials, and embeddable widgets. Everything you need to turn happy customers into social proof — without the monthly fees.</p>
+                <div class="hero-buttons">
+                    <a href="app.html" class="btn btn-primary btn-large">Get Lifetime Access — $199</a>
+                    <a href="#demo" class="btn btn-secondary btn-large">See it in action</a>
+                </div>
+                <div class="social-proof">
+                    <div class="avatars">
+                        <div class="avatar">JD</div>
+                        <div class="avatar">SK</div>
+                        <div class="avatar">MR</div>
+                        <div class="avatar">AL</div>
+                        <div class="avatar">+</div>
+                    </div>
+                    <div class="social-proof-text">
+                        <strong>500+ businesses</strong> collect testimonials with TrustVault
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section class="demo-section" id="demo">
+        <div class="container">
+            <div class="demo-wrapper">
+                <div class="demo-header">
+                    <div class="demo-dot red"></div>
+                    <div class="demo-dot yellow"></div>
+                    <div class="demo-dot green"></div>
+                </div>
+                <div class="demo-content">
+                    <div class="demo-left">
+                        <h3>1. Collect with beautiful forms</h3>
+                        <p>Share a link, get testimonials. Text or video — your customers choose.</p>
+                        <div class="form-preview">
+                            <h4>Share your experience with Acme Co</h4>
+                            <p class="subtitle">We'd love to hear about your experience!</p>
+                            <div class="star-rating">
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                            </div>
+                            <div class="form-field">
+                                <label>Your testimonial</label>
+                                <textarea placeholder="What did you love about working with us?"></textarea>
+                            </div>
+                            <div class="form-field">
+                                <label>Your name</label>
+                                <input type="text" placeholder="Jane Smith">
+                            </div>
+                            <button class="btn btn-primary" style="width: 100%; justify-content: center;">Submit Testimonial</button>
+                        </div>
+                    </div>
+                    <div class="demo-right">
+                        <h3>2. Display with embeddable widgets</h3>
+                        <p>Copy a snippet, paste anywhere. Your Wall of Love is ready.</p>
+                        <div class="wall-preview">
+                            <div class="testimonial-card featured">
+                                <div class="testimonial-stars">★★★★★</div>
+                                <p class="testimonial-text">"TrustVault helped us increase conversions by 34%. The testimonials look beautiful and our customers love how easy it is to leave reviews."</p>
+                                <div class="testimonial-author">
+                                    <div class="testimonial-avatar">SK</div>
+                                    <div class="testimonial-author-info">
+                                        <strong>Sarah Kim</strong>
+                                        <span>CEO at TechStart</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="testimonial-card">
+                                <div class="testimonial-stars">★★★★★</div>
+                                <p class="testimonial-text">"Finally, a testimonial tool that doesn't charge monthly. Worth every penny."</p>
+                                <div class="testimonial-author">
+                                    <div class="testimonial-avatar">JD</div>
+                                    <div class="testimonial-author-info">
+                                        <strong>John Doe</strong>
+                                        <span>Founder</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="testimonial-card">
+                                <div class="testimonial-stars">★★★★★</div>
+                                <p class="testimonial-text">"Setup took 5 minutes. Collecting testimonials is now on autopilot."</p>
+                                <div class="testimonial-author">
+                                    <div class="testimonial-avatar">MR</div>
+                                    <div class="testimonial-author-info">
+                                        <strong>Mike Ross</strong>
+                                        <span>Agency Owner</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Everything you need. Nothing you don't.</h2>
+                <p>No bloat, no complexity. Just the features that actually help you collect and display social proof.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📝</div>
+                    <h3>Beautiful Collection Forms</h3>
+                    <p>Customizable forms that match your brand. Share a link, get testimonials automatically.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎥</div>
+                    <h3>Video Testimonials</h3>
+                    <p>Let customers record video directly in the browser. No apps, no friction.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⭐</div>
+                    <h3>Star Ratings</h3>
+                    <p>Collect ratings alongside testimonials. Display average scores on your site.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Embeddable Widgets</h3>
+                    <p>Copy-paste code for carousels, grids, and single testimonials. Works anywhere.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💜</div>
+                    <h3>Wall of Love</h3>
+                    <p>Beautiful public page showcasing all your best testimonials. Shareable link included.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏷️</div>
+                    <h3>Tags & Organization</h3>
+                    <p>Tag testimonials by product, campaign, or customer type. Filter and find instantly.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📤</div>
+                    <h3>Export to Images</h3>
+                    <p>Turn testimonials into beautiful social media graphics with one click.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔗</div>
+                    <h3>Custom Domain</h3>
+                    <p>Use your own domain for forms and Wall of Love. Full white-label experience.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">♾️</div>
+                    <h3>Unlimited Everything</h3>
+                    <p>No limits on testimonials, forms, or widget views. Grow without worrying about caps.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2>One price. Lifetime access.</h2>
+                <p>No monthly fees. No per-seat pricing. Pay once, own it forever.</p>
+            </div>
+            <div class="pricing-card">
+                <div class="pricing-badge">LAUNCH DEAL</div>
+                <div class="pricing-header">
+                    <h3>Lifetime Access</h3>
+                    <div class="price">
+                        <span class="price-currency">$</span>
+                        <span class="price-amount">199</span>
+                        <span class="price-period">one-time</span>
+                    </div>
+                    <p class="pricing-subtitle">Normally $29/month — save $149+ in year one alone</p>
+                </div>
+                <ul class="pricing-features">
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <span>Unlimited testimonials (text & video)</span>
+                    </li>
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <span>Unlimited collection forms</span>
+                    </li>
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <span>Unlimited embeddable widgets</span>
+                    </li>
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <span>Wall of Love pages</span>
+                    </li>
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <span>Custom branding (no "Powered by")</span>
+                    </li>
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <span>Custom domain support</span>
+                    </li>
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <span>Export to social media images</span>
+                    </li>
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <span>All future updates included</span>
+                    </li>
+                </ul>
+                <a href="app.html" class="btn btn-primary btn-large">Get Lifetime Access →</a>
+                <p class="pricing-guarantee">🔒 30-day money-back guarantee. No questions asked.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section class="comparison" id="comparison">
+        <div class="container">
+            <div class="section-header">
+                <h2>Compare and save</h2>
+                <p>See how TrustVault stacks up against monthly subscription tools.</p>
+            </div>
+            <div class="comparison-table">
+                <div class="comparison-row header">
+                    <div class="comparison-cell">Feature</div>
+                    <div class="comparison-cell center highlight">TrustVault</div>
+                    <div class="comparison-cell center">Others (avg)</div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comparison-cell">Price</div>
+                    <div class="comparison-cell center highlight"><strong>$199 once</strong></div>
+                    <div class="comparison-cell center">$19-60/mo</div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comparison-cell">Unlimited testimonials</div>
+                    <div class="comparison-cell center highlight"><span class="yes">✓ Yes</span></div>
+                    <div class="comparison-cell center"><span class="no">Often capped</span></div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comparison-cell">Video testimonials</div>
+                    <div class="comparison-cell center highlight"><span class="yes">✓ Yes</span></div>
+                    <div class="comparison-cell center"><span class="yes">✓ Yes</span></div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comparison-cell">Remove branding</div>
+                    <div class="comparison-cell center highlight"><span class="yes">✓ Included</span></div>
+                    <div class="comparison-cell center"><span class="no">Extra $$</span></div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comparison-cell">Custom domain</div>
+                    <div class="comparison-cell center highlight"><span class="yes">✓ Included</span></div>
+                    <div class="comparison-cell center"><span class="no">Premium tier</span></div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comparison-cell">Year 1 cost</div>
+                    <div class="comparison-cell center highlight"><strong>$199</strong></div>
+                    <div class="comparison-cell center">$228-720</div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comparison-cell">Year 2 cost</div>
+                    <div class="comparison-cell center highlight"><strong>$0</strong></div>
+                    <div class="comparison-cell center">$228-720</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2>Frequently asked questions</h2>
+            </div>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h4>Is this really a one-time payment?</h4>
+                    <p>Yes! Pay $199 once and you own TrustVault forever. No monthly fees, no annual renewals, no surprise charges.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>What if I need help?</h4>
+                    <p>Email support is included. We typically respond within 24 hours and are happy to help you get set up.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Can I use this for multiple websites?</h4>
+                    <p>Absolutely. Your license covers unlimited websites, projects, and clients. Use it however you need.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Do I get future updates?</h4>
+                    <p>Yes, all future updates and new features are included at no extra cost. Buy once, benefit forever.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>How do video testimonials work?</h4>
+                    <p>Customers can record video directly in their browser — no app downloads needed. Videos are stored and hosted for you.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>What's your refund policy?</h4>
+                    <p>30-day money-back guarantee, no questions asked. If TrustVault isn't right for you, just email us for a full refund.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to collect testimonials that convert?</h2>
+                <p>Join 500+ businesses using TrustVault to turn happy customers into powerful social proof.</p>
+                <a href="app.html" class="btn btn-primary btn-large">Get Lifetime Access — $199</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2025 TrustVault. Built with ♥ for indie makers and small businesses.</p>
+        </div>
+    </footer>
+</body>
+</html>
